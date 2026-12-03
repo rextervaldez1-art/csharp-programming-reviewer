@@ -1,1 +1,149 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Programming Reviewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">C# Reviewer</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#examples">Examples</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#progress">Progress</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <span class="tag">LEARN • PRACTICE • IMPROVE</span>
+        <h1>Learn C# Programming<br><span>Step by Step.</span></h1>
+        <p>
+            An interactive learning resource designed to help
+            students understand C# programming concepts through
+            lessons, examples, exercises, and quizzes.
+        </p>
+        <a href="#lessons" class="primary-btn">Start Learning</a>
+    </div>
+    <div class="hero-card">
+        <div class="code-top">C# Code Example</div>
+        <pre><code>using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(
+            "Hello, World!"
+        );
+    }
+}</code></pre>
+        <span class="code-status">● Ready to learn</span>
+    </div>
+</section>
+
+<section class="section" id="lessons">
+    <div class="section-heading">
+        <span class="tag">LEARNING MATERIALS</span>
+        <h2>C# Lessons</h2>
+        <p>Explore the fundamental concepts of C# programming.</p>
+    </div>
+
+    <div class="lesson-grid" id="lessonGrid"></div>
+
+    <div class="lesson-content" id="lessonContent">
+        <p>Select a lesson to begin learning.</p>
+    </div>
+</section>
+
+<section class="section alternate" id="examples">
+    <div class="section-heading">
+        <span class="tag">PRACTICAL LEARNING</span>
+        <h2>Code Examples</h2>
+        <p>Study sample C# programs and understand how they work.</p>
+    </div>
+
+    <div class="example-card">
+        <h3>Hello World Program</h3>
+        <p>This program displays a message in the console.</p>
+        <pre><code id="sampleCode">using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Hello, World!");
+    }
+}</code></pre>
+        <button class="primary-btn" onclick="copyCode()">Copy Code</button>
+        <span id="copyMessage"></span>
+    </div>
+</section>
+
+<section class="section" id="quiz">
+    <div class="section-heading">
+        <span class="tag">TEST YOUR KNOWLEDGE</span>
+        <h2>C# Knowledge Quiz</h2>
+        <p>Answer the questions and check your understanding.</p>
+    </div>
+
+    <div class="quiz-card">
+        <div class="quiz-info">
+            <span id="questionNumber">Question 1</span>
+            <span id="quizTotal"></span>
+        </div>
+
+        <div class="progress-track">
+            <div id="quizProgress"></div>
+        </div>
+
+        <h3 id="questionText">Loading question...</h3>
+        <div id="answerOptions"></div>
+
+        <button id="nextButton" class="primary-btn" onclick="nextQuestion()" disabled>
+            Next Question
+        </button>
+
+        <div id="quizResult"></div>
+    </div>
+</section>
+
+<section class="section alternate" id="progress">
+    <div class="section-heading">
+        <span class="tag">YOUR LEARNING JOURNEY</span>
+        <h2>Learning Progress</h2>
+        <p>Track your completed lessons and quiz performance.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3 id="completedLessons">0</h3>
+            <p>Completed Lessons</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="lastScore">0%</h3>
+            <p>Latest Quiz Score</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="bestScore">0%</h3>
+            <p>Best Quiz Score</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h3>C# Programming Reviewer</h3>
+    <p>Designed as a learning resource for Grade 12 TVL-ICT students.</p>
+    <p>© 2026 C# Programming Reviewer</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
