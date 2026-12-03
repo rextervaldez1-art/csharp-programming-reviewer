@@ -4,36 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>C# Programming Reviewer</title>
+    <title>Home | C# Programming Reviewer</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home">
+    <header id="siteHeader"></header>
 
-<header class="header">
-    <div class="logo">C# Reviewer</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#lessons">Lessons</a>
-        <a href="#examples">Examples</a>
-        <a href="#quiz">Quiz</a>
-        <a href="#progress">Progress</a>
-    </nav>
-</header>
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <span class="eyebrow">C# PROGRAMMING LEARNING RESOURCE</span>
+                <h1>Build Your Programming Skills <span>Step by Step.</span></h1>
+                <p>
+                    Learn the fundamentals of C# through organized lessons,
+                    practical code examples, exercises, and interactive quizzes.
+                </p>
+                <a href="lessons.html" class="btn">Start Learning →</a>
+            </div>
 
-<section id="home" class="hero">
-    <div class="hero-content">
-        <span class="tag">LEARN • PRACTICE • IMPROVE</span>
-        <h1>Learn C# Programming<br><span>Step by Step.</span></h1>
-        <p>
-            An interactive learning resource designed to help
-            students understand C# programming concepts through
-            lessons, examples, exercises, and quizzes.
-        </p>
-        <a href="#lessons" class="primary-btn">Start Learning</a>
-    </div>
-    <div class="hero-card">
-        <div class="code-top">C# Code Example</div>
-        <pre><code>using System;
+            <div class="hero-code">
+                <div class="code-heading">Your First C# Program</div>
+                <pre><code>using System;
 
 class Program
 {
@@ -44,106 +35,56 @@ class Program
         );
     }
 }</code></pre>
-        <span class="code-status">● Ready to learn</span>
-    </div>
-</section>
+                <span class="code-caption">● C# Beginner Example</span>
+            </div>
+        </section>
 
-<section class="section" id="lessons">
-    <div class="section-heading">
-        <span class="tag">LEARNING MATERIALS</span>
-        <h2>C# Lessons</h2>
-        <p>Explore the fundamental concepts of C# programming.</p>
-    </div>
+        <section class="container">
+            <div class="section-heading">
+                <span class="eyebrow">EXPLORE THE WEBSITE</span>
+                <h2>Everything You Need to Learn C#</h2>
+                <p>Choose a learning section to get started.</p>
+            </div>
 
-    <div class="lesson-grid" id="lessonGrid"></div>
+            <div class="card-grid">
+                <a href="lessons.html" class="feature-card">
+                    <span class="feature-icon">📘</span>
+                    <h3>C# Lessons</h3>
+                    <p>Study important programming concepts from the basics.</p>
+                    <span class="card-link">Explore Lessons →</span>
+                </a>
 
-    <div class="lesson-content" id="lessonContent">
-        <p>Select a lesson to begin learning.</p>
-    </div>
-</section>
+                <a href="examples.html" class="feature-card">
+                    <span class="feature-icon">💻</span>
+                    <h3>Code Examples</h3>
+                    <p>Understand C# syntax through sample programs.</p>
+                    <span class="card-link">View Examples →</span>
+                </a>
 
-<section class="section alternate" id="examples">
-    <div class="section-heading">
-        <span class="tag">PRACTICAL LEARNING</span>
-        <h2>Code Examples</h2>
-        <p>Study sample C# programs and understand how they work.</p>
-    </div>
+                <a href="practice.html" class="feature-card">
+                    <span class="feature-icon">✍️</span>
+                    <h3>Practice Exercises</h3>
+                    <p>Apply what you have learned through activities.</p>
+                    <span class="card-link">Start Practicing →</span>
+                </a>
 
-    <div class="example-card">
-        <h3>Hello World Program</h3>
-        <p>This program displays a message in the console.</p>
-        <pre><code id="sampleCode">using System;
+                <a href="quiz.html" class="feature-card">
+                    <span class="feature-icon">📝</span>
+                    <h3>Knowledge Quiz</h3>
+                    <p>Test your understanding of C# programming.</p>
+                    <span class="card-link">Take the Quiz →</span>
+                </a>
+            </div>
+        </section>
 
-class Program
-{
-    static void Main()
-    {
-        Console.WriteLine("Hello, World!");
-    }
-}</code></pre>
-        <button class="primary-btn" onclick="copyCode()">Copy Code</button>
-        <span id="copyMessage"></span>
-    </div>
-</section>
+        <section class="home-banner">
+            <h2>Ready to improve your C# knowledge?</h2>
+            <p>Learn at your own pace and monitor your learning progress.</p>
+            <a href="lessons.html" class="btn btn-white">Explore Lessons →</a>
+        </section>
+    </main>
 
-<section class="section" id="quiz">
-    <div class="section-heading">
-        <span class="tag">TEST YOUR KNOWLEDGE</span>
-        <h2>C# Knowledge Quiz</h2>
-        <p>Answer the questions and check your understanding.</p>
-    </div>
-
-    <div class="quiz-card">
-        <div class="quiz-info">
-            <span id="questionNumber">Question 1</span>
-            <span id="quizTotal"></span>
-        </div>
-
-        <div class="progress-track">
-            <div id="quizProgress"></div>
-        </div>
-
-        <h3 id="questionText">Loading question...</h3>
-        <div id="answerOptions"></div>
-
-        <button id="nextButton" class="primary-btn" onclick="nextQuestion()" disabled>
-            Next Question
-        </button>
-
-        <div id="quizResult"></div>
-    </div>
-</section>
-
-<section class="section alternate" id="progress">
-    <div class="section-heading">
-        <span class="tag">YOUR LEARNING JOURNEY</span>
-        <h2>Learning Progress</h2>
-        <p>Track your completed lessons and quiz performance.</p>
-    </div>
-
-    <div class="stats-grid">
-        <div class="stat-card">
-            <h3 id="completedLessons">0</h3>
-            <p>Completed Lessons</p>
-        </div>
-        <div class="stat-card">
-            <h3 id="lastScore">0%</h3>
-            <p>Latest Quiz Score</p>
-        </div>
-        <div class="stat-card">
-            <h3 id="bestScore">0%</h3>
-            <p>Best Quiz Score</p>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <h3>C# Programming Reviewer</h3>
-    <p>Designed as a learning resource for Grade 12 TVL-ICT students.</p>
-    <p>© 2026 C# Programming Reviewer</p>
-</footer>
-
-<script src="script.js"></script>
+    <footer id="siteFooter"></footer>
+    <script src="script.js"></script>
 </body>
 </html>
-
