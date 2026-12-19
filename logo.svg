@@ -1,1 +1,11 @@
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SharpStart logo">
+  <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#176db1"/>
+  <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="none" stroke="#1685d5" stroke-width="2"/>
+  <path d="M33 24 A10 10 0 1 0 33 40" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round">
+    <line x1="41" y1="25" x2="39" y2="39"/>
+    <line x1="47" y1="25" x2="45" y2="39"/>
+    <line x1="37" y1="29" x2="50" y2="29"/>
+    <line x1="36" y1="35" x2="49" y2="35"/>
+  </g>
+</svg>
