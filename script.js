@@ -55,7 +55,6 @@ document.getElementById("siteHeader").innerHTML = `
             <img src="logo.svg" alt="" class="brand-logo">
             <span class="brand-text">
                 <b>SharpStart</b>
-                <small>C# Reviewer for TVL-ICT</small>
             </span>
         </a>
         <nav class="nav-links">
