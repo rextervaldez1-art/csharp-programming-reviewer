@@ -45,6 +45,17 @@ h3 code {
     position: sticky;
     top: 0;
     z-index: 10;
+    transition: box-shadow 0.2s;
+}
+
+#siteHeader.scrolled {
+    box-shadow: 0 4px 18px rgba(34, 83, 125, 0.12);
+}
+
+.scroll-bar {
+    height: 3px;
+    width: 0;
+    background: #1685d5;
 }
 
 .navbar {
@@ -81,12 +92,6 @@ h3 code {
     color: #176db1;
 }
 
-.brand-text small {
-    font-size: 11px;
-    color: #718096;
-    white-space: nowrap;
-}
-
 .nav-links {
     display: flex;
     gap: 22px;
@@ -94,17 +99,69 @@ h3 code {
 }
 
 .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     color: #52667c;
     font-size: 14px;
     font-weight: 600;
     padding: 4px 0;
     border-bottom: 2px solid transparent;
+    transition: color 0.15s;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
     color: #1685d5;
     border-bottom-color: #1685d5;
+}
+
+.nav-badge {
+    background: #e1f1ff;
+    color: #176db1;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 1px 7px;
+    border-radius: 20px;
+}
+
+.nav-links a.active .nav-badge {
+    background: #1685d5;
+    color: white;
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 0 10px;
+    background: #e9f3fc;
+    border: 1px solid #cbddec;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    background: #176db1;
+    border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
 }
 
 .hero {
@@ -734,11 +791,30 @@ footer p {
     }
 
     .navbar {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: flex;
     }
 
     .nav-links {
-        justify-content: center;
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        justify-content: flex-start;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+        padding: 12px 4px;
+        border-bottom: 1px solid #e2ebf4;
     }
 }
 
@@ -757,14 +833,6 @@ footer p {
     .section-heading h2,
     .page-heading h1 {
         font-size: 27px;
-    }
-
-    .nav-links {
-        gap: 12px;
-    }
-
-    .nav-links a {
-        font-size: 12px;
     }
 
     .lesson-actions .btn {
