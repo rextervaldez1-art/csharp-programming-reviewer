@@ -39,7 +39,7 @@ function shuffle(list) {
     return a;
 }
 
-/* ---------- Header and footer ---------- */
+/* ---------- Navigation and footer ---------- */
 
 const navigation = [
     ["Home", "index.html", "home"],
@@ -48,22 +48,6 @@ const navigation = [
     ["Quiz", "quiz.html", "quiz"],
     ["Progress", "progress.html", "progress"]
 ];
-
-document.getElementById("siteHeader").innerHTML = `
-    <div class="navbar">
-        <a href="index.html" class="brand" aria-label="SharpStart home">
-            <img src="logo.svg" alt="" class="brand-logo">
-            <span class="brand-text">
-                <b>SharpStart</b>
-            </span>
-        </a>
-        <nav class="nav-links">
-            ${navigation.map(item => `
-                <a href="${item[1]}" class="${page === item[2] ? "active" : ""}">${item[0]}</a>
-            `).join("")}
-        </nav>
-    </div>
-`;
 
 document.getElementById("siteFooter").innerHTML = `
     <h3>SharpStart: C# Programming Reviewer</h3>
@@ -931,10 +915,70 @@ function renderHome() {
     }
 }
 
+/* ---------- Interactive header ---------- */
+
+function buildHeader() {
+    const badges = {
+        lessons: getSaved("ss_lessons", []).length + "/" + lessons.length,
+        practice: getSaved("ss_solved", []).length + "/" + exercises.length,
+        quiz: getSaved("ss_best", null) !== null ? getSaved("ss_best", 0) + "%" : ""
+    };
+
+    const header = document.getElementById("siteHeader");
+    header.innerHTML = `
+        <div class="navbar">
+            <a href="index.html" class="brand" aria-label="SharpStart home">
+                <img src="logo.svg" alt="" class="brand-logo">
+                <span class="brand-text">
+                    <b>SharpStart</b>
+                </span>
+            </a>
+            <button type="button" class="menu-toggle" id="menuToggle"
+                aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links" id="navLinks">
+                ${navigation.map(item => `
+                    <a href="${item[1]}" class="${page === item[2] ? "active" : ""}"
+                       ${page === item[2] ? 'aria-current="page"' : ""}>
+                        ${item[0]}
+                        ${badges[item[2]] ? `<span class="nav-badge">${badges[item[2]]}</span>` : ""}
+                    </a>
+                `).join("")}
+            </nav>
+        </div>
+        <div class="scroll-bar" id="scrollBar"></div>
+    `;
+
+    const toggle = document.getElementById("menuToggle");
+    const links = document.getElementById("navLinks");
+
+    function setMenu(open) {
+        links.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    toggle.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+    links.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") setMenu(false); });
+    document.addEventListener("click", event => { if (!header.contains(event.target)) setMenu(false); });
+
+    const bar = document.getElementById("scrollBar");
+    function onScroll() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + "%";
+        header.classList.toggle("scrolled", window.scrollY > 8);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+}
+
 /* ---------- Start ---------- */
+
+buildHeader();
 
 if (page === "home") renderHome();
 if (page === "lessons") renderLessons();
 if (page === "practice") renderPractice();
 if (page === "quiz") showQuizStart();
-if (page === "progress") renderProgress();
+if (page === "progress") renderProgress();.
