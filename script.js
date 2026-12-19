@@ -536,21 +536,21 @@ function renderLessons() {
 
 // type "choice": predict the output. type "fill": type the missing code (___).
 const exercises = [
-    { type: "fill", title: "Display text", instruction: "Complete the statement so it prints Hello on the console.", code: 'Console.___("Hello");', accept: ["WriteLine", "Write"], hint: "It is the method that displays text.", show: "WriteLine" },
-    { type: "fill", title: "Declare a variable", instruction: "Declare an integer variable named `age`.", code: "___ age = 17;", accept: ["int"], hint: "Whole numbers use this data type.", show: "int" },
-    { type: "choice", title: "Add two numbers", instruction: "What is the output?", code: "int a = 4;\nint b = 3;\nConsole.WriteLine(a + b);", options: ["43", "7", "a + b", "1"], answer: 1, hint: "Both values are ints, so + adds them.", show: "7" },
-    { type: "fill", title: "Read user input", instruction: "Complete the code to read a line of text typed by the user.", code: "string name = Console.___();", accept: ["ReadLine"], hint: "It is the opposite of WriteLine.", show: "ReadLine" },
-    { type: "choice", title: "Modulus", instruction: "What is the output?", code: "Console.WriteLine(10 % 3);", options: ["3", "0", "1", "3.33"], answer: 2, hint: "% gives the remainder of a division.", show: "1" },
-    { type: "fill", title: "Write a condition", instruction: "Complete the if statement so it checks whether `number` is greater than 10.", code: "if (number ___ 10)", accept: [">"], hint: "Use a comparison operator.", show: ">" },
-    { type: "choice", title: "Integer division", instruction: "What is the output?", code: "Console.WriteLine(7 / 2);", options: ["3.5", "3", "4", "2"], answer: 1, hint: "Both numbers are ints, so the decimal part is dropped.", show: "3" },
-    { type: "fill", title: "For loop step", instruction: "Complete the for loop so it counts from 1 to 5.", code: "for (int i = 1; i <= 5; ___)", accept: ["i++", "++i", "i+=1", "i=i+1"], hint: "Increase i by 1 each round.", show: "i++" },
-    { type: "choice", title: "Loop sum", instruction: "What is the output?", code: "int sum = 0;\nfor (int i = 1; i <= 3; i++)\n{\n    sum += i;\n}\nConsole.WriteLine(sum);", options: ["3", "5", "6", "123"], answer: 2, hint: "Add 1 + 2 + 3.", show: "6" },
-    { type: "choice", title: "Joining text and numbers", instruction: "What is the output?", code: 'Console.WriteLine("5" + 3);', options: ["8", "53", "5 3", "Error"], answer: 1, hint: "One side is a string, so + joins them.", show: "53" },
-    { type: "fill", title: "Create an array", instruction: "Complete the code to create an int array with 3 elements.", code: "int[] nums = ___ int[3];", accept: ["new"], hint: "This keyword creates new objects and arrays.", show: "new" },
-    { type: "choice", title: "Array index", instruction: "What is the output?", code: "int[] n = { 2, 4, 6 };\nConsole.WriteLine(n[1]);", options: ["2", "4", "6", "1"], answer: 1, hint: "Index 0 is the first element.", show: "4" },
-    { type: "fill", title: "A method with no return", instruction: "Complete the method header for a method that returns nothing.", code: "static ___ Greet()", accept: ["void"], hint: "It means no value is returned.", show: "void" },
-    { type: "fill", title: "Handle errors", instruction: "Complete the block that handles an exception.", code: "try { ... }\n___ (Exception ex) { ... }", accept: ["catch"], hint: "try is paired with this keyword.", show: "catch" },
-    { type: "fill", title: "Create an object", instruction: "Complete the code to create a Student object.", code: "Student s = ___ Student();", accept: ["new"], hint: "Same keyword used to create arrays.", show: "new" }
+    { type: "fill", title: "Display text", instruction: "Complete the statement so it prints Hello on the console.", code: 'Console.___("Hello");', accept: ["WriteLine", "Write"], hint: "It is the method that displays text." },
+    { type: "fill", title: "Declare a variable", instruction: "Declare an integer variable named `age`.", code: "___ age = 17;", accept: ["int"], hint: "Whole numbers use this data type." },
+    { type: "choice", title: "Add two numbers", instruction: "What is the output?", code: "int a = 4;\nint b = 3;\nConsole.WriteLine(a + b);", options: ["43", "7", "a + b", "1"], answer: 1, hint: "Both values are ints, so + adds them." },
+    { type: "fill", title: "Read user input", instruction: "Complete the code to read a line of text typed by the user.", code: "string name = Console.___();", accept: ["ReadLine"], hint: "It is the opposite of WriteLine." },
+    { type: "choice", title: "Modulus", instruction: "What is the output?", code: "Console.WriteLine(10 % 3);", options: ["3", "0", "1", "3.33"], answer: 2, hint: "% gives the remainder of a division." },
+    { type: "fill", title: "Write a condition", instruction: "Complete the if statement so it checks whether `number` is greater than 10.", code: "if (number ___ 10)", accept: [">"], hint: "Use a comparison operator." },
+    { type: "choice", title: "Integer division", instruction: "What is the output?", code: "Console.WriteLine(7 / 2);", options: ["3.5", "3", "4", "2"], answer: 1, hint: "Both numbers are ints, so the decimal part is dropped." },
+    { type: "fill", title: "For loop step", instruction: "Complete the for loop so it counts from 1 to 5.", code: "for (int i = 1; i <= 5; ___)", accept: ["i++", "++i", "i+=1", "i=i+1"], hint: "Increase i by 1 each round." },
+    { type: "choice", title: "Loop sum", instruction: "What is the output?", code: "int sum = 0;\nfor (int i = 1; i <= 3; i++)\n{\n    sum += i;\n}\nConsole.WriteLine(sum);", options: ["3", "5", "6", "123"], answer: 2, hint: "Add 1 + 2 + 3." },
+    { type: "choice", title: "Joining text and numbers", instruction: "What is the output?", code: 'Console.WriteLine("5" + 3);', options: ["8", "53", "5 3", "Error"], answer: 1, hint: "One side is a string, so + joins them." },
+    { type: "fill", title: "Create an array", instruction: "Complete the code to create an int array with 3 elements.", code: "int[] nums = ___ int[3];", accept: ["new"], hint: "This keyword creates new objects and arrays." },
+    { type: "choice", title: "Array index", instruction: "What is the output?", code: "int[] n = { 2, 4, 6 };\nConsole.WriteLine(n[1]);", options: ["2", "4", "6", "1"], answer: 1, hint: "Index 0 is the first element." },
+    { type: "fill", title: "A method with no return", instruction: "Complete the method header for a method that returns nothing.", code: "static ___ Greet()", accept: ["void"], hint: "It means no value is returned." },
+    { type: "fill", title: "Handle errors", instruction: "Complete the block that handles an exception.", code: "try { ... }\n___ (Exception ex) { ... }", accept: ["catch"], hint: "try is paired with this keyword." },
+    { type: "fill", title: "Create an object", instruction: "Complete the code to create a Student object.", code: "Student s = ___ Student();", accept: ["new"], hint: "Same keyword used to create arrays." }
 ];
 
 function renderPractice() {
@@ -582,7 +582,6 @@ function renderPractice() {
             <div class="info-box" id="info${i}" hidden></div>
             <p class="ex-tools">
                 <button type="button" class="link-btn" data-hint="${i}">Show hint</button>
-                <button type="button" class="link-btn" data-reveal="${i}">Show answer</button>
             </p>
         </article>
     `).join("");
@@ -642,13 +641,11 @@ function renderPractice() {
             }
         } else if (t.matches("[data-check]")) {
             checkFill(Number(t.dataset.check));
-        } else if (t.matches("[data-hint]") || t.matches("[data-reveal]")) {
-            const reveal = t.matches("[data-reveal]");
-            const i = Number(reveal ? t.dataset.reveal : t.dataset.hint);
+        } else if (t.matches("[data-hint]")) {
+            const i = Number(t.dataset.hint);
             const box = document.getElementById("info" + i);
-            const text = reveal ? "Answer: " + exercises[i].show : "Hint: " + exercises[i].hint;
             box.hidden = false;
-            box.innerHTML = fmt(text).replace(/^(Answer: )(.*)$/, "$1<code>$2</code>");
+            box.innerHTML = fmt("Hint: " + exercises[i].hint);
         }
     });
 
@@ -981,4 +978,4 @@ if (page === "home") renderHome();
 if (page === "lessons") renderLessons();
 if (page === "practice") renderPractice();
 if (page === "quiz") showQuizStart();
-if (page === "progress") renderProgress();.
+if (page === "progress") renderProgress();
