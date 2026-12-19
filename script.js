@@ -979,3 +979,9 @@ if (page === "lessons") renderLessons();
 if (page === "practice") renderPractice();
 if (page === "quiz") showQuizStart();
 if (page === "progress") renderProgress();
+
+/* ---------- Offline support (works when hosted, e.g. GitHub Pages) ---------- */
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+}
